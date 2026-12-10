@@ -84,10 +84,13 @@ nav a.active { color: var(--dark); border-bottom: 2px solid; padding-bottom: 6px
 
 /* tombol ganti bahasa */
 .lang {
-  flex: none; margin-left: clamp(16px, 3vw, 40px); padding: 5px 14px;
+  flex: none; margin-left: clamp(24px, 14vw, 240px); padding: 5px 14px;
   font: 700 14px Montserrat, sans-serif; color: var(--dark); background: var(--lime);
   border: 1px solid #5d8a8d; border-radius: 20px; cursor: pointer;
 }
+/* mode Inggris = hijau muda, mode Indonesia = kebalikannya (hijau tua) */
+html[lang="id"] .lang { color: var(--lime); background: var(--dark); border-color: var(--dark); }
+@media (min-width: 801px) { nav { padding-right: 4%; } }
 
 
 /* ========== 3. HERO ========== */
@@ -401,6 +404,7 @@ dialog img { max-width: 90vw; max-height: 90vh; }
 @media (min-width: 801px) and (max-width: 1000px) {
   nav { padding: 0 4%; }
   nav ul { gap: 24px; }
+  .lang { margin-left: 24px; }
   .actions { gap: 12px; }
   .actions .btn { padding: 10px 14px; font-size: 14px; }
 }
