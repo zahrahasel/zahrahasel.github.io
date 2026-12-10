@@ -28,8 +28,8 @@ function toast(text) {
   setTimeout(() => $('#toast').classList.remove('show'), 2000);
 }
 $('[data-copy]')?.addEventListener('click', async e => {
-  const email = e.target.dataset.copy;
-  try { await navigator.clipboard.writeText(email); toast('Email copied'); }
+  const email = e.currentTarget.dataset.copy;
+  try { await navigator.clipboard.writeText(email); toast(lang === 'id' ? 'Email disalin' : 'Email copied'); }
   catch { toast(email); }
 });
 
@@ -40,3 +40,22 @@ document.querySelectorAll('.zoom').forEach(img => img.onclick = () => {
   box.showModal();
 });
 box.onclick = () => box.close();
+
+// Ganti bahasa (EN / ID) + file CV mengikuti bahasa
+// Teks Inggris ada di HTML, terjemahannya ada di atribut data-indo
+const texts = [...document.querySelectorAll('[data-indo]')].map(el => ({ el, en: el.innerHTML, id: el.dataset.indo }));
+let lang = 'en';
+try { lang = localStorage.getItem('lang') === 'id' ? 'id' : 'en'; } catch {}
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  texts.forEach(t => t.el.innerHTML = t[lang]);
+  const btn = $('.lang');
+  btn.textContent = lang === 'en' ? 'EN → ID' : 'ID → EN';
+  btn.setAttribute('aria-label', lang === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English');
+  $('#cv')?.setAttribute('href', `cv/CV-Zahra-${lang.toUpperCase()}.pdf`);
+  try { localStorage.setItem('lang', lang); } catch {} // pilihan tetap diingat saat pindah halaman
+}
+$('.lang').onclick = () => setLang(lang === 'en' ? 'id' : 'en');
+setLang(lang);
