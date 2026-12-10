@@ -1,0 +1,364 @@
+/* =====================================================
+   DAFTAR ISI
+   1. Dasar          5. Experience        9. Halaman Tech
+   2. Navbar         6. Selected Works   10. Halaman Design
+   3. Hero           7. Contact          11. Layar kecil
+   4. About & Tools  8. Popup & notif
+   ===================================================== */
+
+
+/* ========== 1. DASAR ========== */
+
+/* font khusus untuk tulisan "Portfolio" */
+@font-face { font-family: 'Melodrame'; src: url('fonts/melodrame.ttf'); }
+@font-face { font-family: 'Griffiths'; src: url('fonts/griffiths.otf'); }
+
+/* warna utama, tinggal ubah di sini */
+:root { --dark: #014345; --teal: #266e7b; --lime: #f1ffdc; --gold: #cc9a06; }
+
+/* reset jarak bawaan browser */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* scroll halus saat klik menu */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+/* latar kotak-kotak */
+body {
+  font-family: Poppins, sans-serif; color: var(--dark); overflow-x: hidden;
+  background-color: #fff;
+  background-image:
+    linear-gradient(#f3f4f4 2px, transparent 2px),
+    linear-gradient(90deg, #f3f4f4 2px, transparent 2px);
+  background-size: 66px 66px;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* lebar isi halaman */
+main, .hero { max-width: 1300px; margin: auto; padding: 0 6%; }
+section { margin: 100px 0; }
+
+/* judul tiap bagian */
+h2, h3 { font-family: Montserrat, sans-serif; }
+h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 32px; }
+
+/* tombol */
+.btn {
+  display: inline-block; margin: 0 20px 10px 0; padding: 12px 30px;
+  font: 600 17px Montserrat, sans-serif;
+  color: var(--dark); background: #fff;
+  border: 1px solid var(--dark); border-radius: 10px;
+  cursor: pointer; transition: .2s;
+}
+.btn:hover, .btn.dark { color: #fff; background: var(--dark); }
+
+
+/* ========== 2. NAVBAR ========== */
+
+/* navbar menempel di atas */
+nav {
+  position: sticky; top: 0; z-index: 9;
+  display: flex; justify-content: flex-end; align-items: center;
+  min-height: 64px; padding: 0 14%;
+  background: #fff; border-bottom: 1px solid #eee;
+}
+nav ul { display: flex; gap: 40px; list-style: none; font: 600 15px Montserrat, sans-serif; color: var(--teal); }
+
+/* garis bawah menu yang sedang aktif */
+nav a.active { color: var(--dark); border-bottom: 2px solid; padding-bottom: 6px; }
+
+/* dropdown Projects */
+.drop { position: relative; }
+.drop div {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 120px;
+  background: #fff; border-radius: 8px; box-shadow: 0 8px 20px #0002;
+}
+.drop div a { display: block; padding: 10px 16px; }
+.drop:hover div, .drop:focus-within div { display: block; }
+
+/* tombol menu (hanya muncul di HP) */
+.burger { display: none; border: 0; background: none; font-size: 26px; color: var(--dark); }
+
+
+/* ========== 3. HERO ========== */
+
+.hero {
+  position: relative; isolation: isolate;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 32px; padding-top: 50px;
+}
+
+/* cahaya kuning-hijau di belakang judul */
+.hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: -120px; left: 50%; width: 100vw; translate: -50%;
+  background:
+    radial-gradient(circle 320px at 13% 200px, rgba(245, 248, 200, .78), transparent),
+    radial-gradient(circle 300px at 50% 130px, rgba(240, 255, 207, .7), transparent),
+    radial-gradient(circle 300px at 38% 400px, rgba(226, 244, 215, .7), transparent);
+  mask-image: linear-gradient(#000 70%, transparent); /* pudarkan tepi bawah */
+}
+
+/* tulisan "Portfolio" */
+/* gradasi pada tulisan "Portfolio" */
+/* tulisan "Portfolio" */
+.hero h1 {
+  font: 400 clamp(80px, 15vw, 210px)/1.3 'Instrument Serif', serif;
+  white-space: nowrap;
+  width: fit-content;
+  padding: 0 .15em;
+  margin-left: -.15em;
+  background: linear-gradient(90deg, #185c5a 0%, #216873 50%, #4c95b4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.port { font-family: 'Relationship of mélodrame', serif; }
+.folio { font-family: 'Griffiths', serif; }
+
+/* kalimat perkenalan */
+.hero p { font: italic 300 clamp(17px, 2vw, 25px) Montserrat, sans-serif; margin-bottom: 44px; }
+
+/* lanyard foto, berayun pelan */
+.lanyard-img {
+  flex: none; width: 337px; height: auto;
+  align-self: flex-start; margin-top: -50px;
+  transform-origin: top;
+  animation: ayun 3s ease-in-out infinite alternate;
+}
+.lanyard-img:hover { animation-play-state: paused; }
+@keyframes ayun { from { rotate: -2deg; } to { rotate: 2deg; } }
+
+
+/* ========== 4. ABOUT & TOOLS ========== */
+
+/* dua kolom (dipakai About dan halaman Design) */
+.about, .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+/* kotak teks About Me */
+.bubble {
+  padding: 36px 24px; font-size: 14px; line-height: 1.6;
+  background: #fff; border-radius: 40px 120px 0 40px; box-shadow: 0 8px 24px #0002;
+}
+.bubble p + p { margin-top: 1em; }
+
+/* judul berlatar hijau (Education, Experience) */
+.mark {
+  position: relative; display: inline-block;
+  margin: 16px 6px; padding: 2px 16px;
+  background: var(--lime); font-size: clamp(20px, 3vw, 30px);
+}
+/* garis + bulatan di kiri dan kanan judul */
+.mark::before, .mark::after { content: ""; position: absolute; width: 14px; }
+.mark::before {
+  left: -5px; top: 0; bottom: -16px;
+  background:
+    radial-gradient(circle 7px at 50% calc(100% - 7px), var(--dark) 98%, transparent),
+    linear-gradient(var(--dark), var(--dark)) center top / 4px calc(100% - 7px) no-repeat;
+}
+.mark::after {
+  right: -5px; top: -16px; bottom: 0;
+  background:
+    radial-gradient(circle 7px at 50% 7px, var(--dark) 98%, transparent),
+    linear-gradient(var(--dark), var(--dark)) center bottom / 4px calc(100% - 7px) no-repeat;
+}
+
+/* kartu Education */
+.card {
+  display: flex; align-items: center; gap: 16px; max-width: 330px; padding: 20px;
+  background: #fff; border-radius: 12px; box-shadow: 6px 8px 0 #f4f4f4, 0 6px 18px #0002;
+}
+.card img { width: 56px; }
+
+/* kotak-kotak Tools & Skills */
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 30px; align-items: start; }
+.tools ul { list-style: none; display: grid; gap: 14px; }
+.tools li {
+  display: flex; align-items: center; gap: 16px; height: 62px; padding: 0 12px;
+  background: #fff; border: 1px solid #e3e8e8; border-radius: 10px; transition: .2s;
+}
+.tools li:hover { translate: 0 -4px; box-shadow: 0 8px 16px #0001; }
+.tools li img { width: 40px; height: 40px; object-fit: contain; }
+
+
+/* ========== 5. EXPERIENCE ========== */
+
+/* bingkai dengan kotak di sudut + kursor */
+.frame {
+  position: relative; border: 1px solid #5d8a8d;
+  background:
+    linear-gradient(var(--dark) 0 0) -1px -1px,
+    linear-gradient(var(--dark) 0 0) 100% 0,
+    linear-gradient(var(--dark) 0 0) 0 100%;
+  background-size: 12px 12px; background-repeat: no-repeat;
+}
+.frame::after {
+  content: ""; position: absolute; right: -26px; bottom: -24px;
+  width: 36px; height: 36px; background: var(--dark);
+  clip-path: polygon(0 0, 100% 35%, 65% 52%, 95% 82%, 80% 97%, 50% 66%, 35% 100%);
+}
+
+/* isi kartu pengalaman */
+.job { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin-bottom: 60px; padding: 28px; }
+.job h3 { justify-self: start; }
+.job p { font-size: 14px; text-align: justify; }
+.date { justify-self: end; padding: 6px 14px; font-size: 14px; background: var(--lime); border: 1px solid #cfe0bd; border-radius: 10px; }
+
+/* susunan foto dokumentasi (n1 = 1 foto, n3 = 3 foto) */
+.photos { display: grid; grid-template-columns: 3fr 4fr; gap: 10px; }
+.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.photos.n1 { grid-template-columns: 1fr; }
+.photos.n3 img:nth-child(3) { grid-area: 1 / 2 / 3 / 3; }
+
+
+/* ========== 6. SELECTED WORKS ========== */
+
+.folders { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.folder { display: block; position: relative; aspect-ratio: 553 / 362; container-type: inline-size; }
+
+/* folder belakang (biru, ada tab) */
+.folder::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 553 362'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23256668'/%3E%3Cstop offset='.35' stop-color='%23398093'/%3E%3Cstop offset='.7' stop-color='%237aa9a8'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M40 50Q40 0 90 0H230Q280 0 280 45Q280 73 315 73H465Q513 73 513 120V320Q513 362 470 362H83Q40 362 40 320Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* gambar di dalam folder */
+.papers { position: absolute; inset: 0 0 20% 0; overflow: hidden; }
+.folder .papers img { position: absolute; box-shadow: 0 2px 8px #0003; transition: .25s; }
+.folder:hover .papers img { translate: 0 -24px; }
+
+/* posisi gambar folder Software */
+.folder:nth-child(1) .papers img:nth-child(1) { left: 11%; top: 18%; width: 42%; }
+.folder:nth-child(1) .papers img:nth-child(2) { left: 43%; top: 23%; width: 46%; }
+.folder:nth-child(1) .papers img:nth-child(3) { left: 23%; top: 33%; width: 46%; rotate: 4deg; }
+
+/* posisi gambar folder Design */
+.folder:nth-child(2) .papers img:nth-child(1) { left: 11%; top: 16%; width: 44%; }
+.folder:nth-child(2) .papers img:nth-child(2) { left: 45%; top: 10%; width: 43%; rotate: 4deg; }
+.folder:nth-child(2) .papers img:nth-child(3) { left: 38%; top: 27%; width: 43%; }
+
+/* penutup depan folder (hijau muda) + nama folder */
+.folder strong {
+  position: absolute; inset: 38% 0 0;
+  display: flex; align-items: flex-end; padding: 0 0 6cqw 11cqw;
+  font-size: 6.5cqw; line-height: .95;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 553 225' preserveAspectRatio='none'%3E%3Cpath fill='%23f1ffdc' d='M12 40Q8 0 55 0H500Q548 0 541 40L518 200Q512 225 490 225H68Q48 225 42 205Q22 130 12 40Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+
+/* ========== 7. CONTACT ========== */
+
+.contact { padding: 36px; background: var(--lime); border-radius: 30px; }
+.contact h2 { font: 700 clamp(26px, 4.5vw, 50px)/1.15 Poppins, sans-serif; margin-bottom: 16px; }
+.contact i { font: 400 1.8em/.5 'Pinyon Script', cursive; } /* huruf L sambung */
+.contact p { margin-bottom: 20px; }
+.top { display: block; text-align: center; padding: 30px; } /* Back to top */
+
+
+/* ========== 8. POPUP & NOTIF ========== */
+
+/* klik gambar untuk memperbesar */
+.zoom { cursor: zoom-in; }
+dialog { margin: auto; border: 0; background: none; cursor: zoom-out; }
+dialog::backdrop { background: #000c; }
+dialog img { max-width: 90vw; max-height: 90vh; }
+
+/* notifikasi "Email copied" */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; translate: -50%; padding: 10px 20px;
+  color: #fff; background: var(--dark); border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: .3s;
+}
+#toast.show { opacity: 1; }
+
+
+/* ========== 9. HALAMAN TECH ========== */
+
+/* judul besar "Tech" / "Design" */
+.title { width: min(530px, 100%); margin-top: 60px; padding: 24px; font: 700 clamp(56px, 9vw, 120px) Montserrat, sans-serif; }
+
+/* quiz di belakang, laptop di depan */
+.shots { display: flex; align-items: flex-start; }
+.quiz { width: 56%; margin-top: 5%; padding: 6px; background: #fff; border: 3px solid #000; border-radius: 20px; }
+.laptop { position: relative; width: 70%; max-width: none; margin-left: -20%; }
+
+/* nama proyek dan deskripsi */
+.big { font: 700 clamp(54px, 9vw, 130px)/.85 Poppins, sans-serif; color: var(--teal); text-shadow: 3px 4px 8px #0003; }
+.gold { color: var(--gold); margin-bottom: 40px; }
+.tahuin p { font-size: 18px; text-align: justify; }
+
+/* bagian Portfolio Web */
+.web { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+.web > :first-child { width: 112%; max-width: none; position: relative; z-index: 1; }
+.web img,
+.web .zoom { width: 100%; height: auto; max-width: none; display: block; }
+
+
+/* ========== 10. HALAMAN DESIGN ========== */
+
+/* pita hijau di belakang judul */
+.band { padding: 14px; background: var(--lime); box-shadow: 50vw 0 var(--lime); }
+.band.left { text-align: right; box-shadow: -50vw 0 var(--lime); }
+.half { width: 50%; }
+
+/* Company Profile: 2 kolom */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Banner: gambar pertama lebar, sisanya berdampingan */
+.banner-side { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-self: end; }
+.banner-side img { width: 100%; }
+.banner-side img:first-child { grid-column: 1 / -1; }
+
+/* Infographic: gambar selang-seling kiri kanan */
+.stack { display: grid; gap: 20px; }
+.stack img { width: 50%; }
+.stack img + img { justify-self: end; }
+
+/* Logo & Mascot, maskot melompat saat disentuh */
+.mascot { align-items: center; }
+.bounce:hover { animation: bounce .6s; }
+@keyframes bounce { 50% { translate: 0 -24px; } }
+
+
+/* ========== 11. LAYAR KECIL & AKSESIBILITAS ========== */
+
+/* judul pengalaman tetap satu baris di laptop */
+@media (min-width: 801px) {
+  .job h3 { white-space: nowrap; }
+}
+
+/* HP dan jendela sempit */
+@media (max-width: 800px) {
+  nav { flex-wrap: wrap; padding: 0 20px; }
+  .burger { display: block; padding: 14px 0; }
+  nav ul { display: none; flex-direction: column; gap: 14px; width: 100%; padding-bottom: 16px; }
+  nav ul.open { display: flex; }
+  .drop div { display: block; position: static; box-shadow: none; }
+
+  .hero { flex-direction: column; }
+  .lanyard-img { order: -1; align-self: center; width: 240px; }
+
+  .about, .split, .job, .folders, .web { grid-template-columns: 1fr; }
+  .folders { gap: 30px; }
+  .tools { grid-template-columns: 1fr 1fr; }
+  .job h3, .date { justify-self: start; }
+  .half { width: 80%; }
+
+  .shots { flex-direction: column; align-items: center; }
+  .quiz, .laptop { width: 100%; margin: 0; }
+}
+
+/* matikan animasi kalau pengguna memintanya di setelan perangkat */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* judul Tahuin! naik ke bawah gambar quiz */
+@media (min-width: 801px) {
+  .tahuin .big {
+    position: relative;                    /* tampil di atas bayangan gambar */
+    width: fit-content;
+    margin-top: calc(-1 * min(14vw, 200px));
+  }
+}
